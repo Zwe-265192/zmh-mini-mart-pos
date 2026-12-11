@@ -42,3 +42,4 @@ Important
 
 
 Version 5 Payment Logos: The seven payment logos (AYA Pay, KBZ Pay, Wave Money, CB Pay, OK Dollar, A+ Wallet, UAB Pay) are cropped from the supplied reference image and included locally in assets/. Cash and Credit are separate buttons.
+ZMH Mini Mart POS
