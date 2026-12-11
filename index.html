@@ -19,9 +19,9 @@
 <header class="topbar">
   <div>
     <div class="brand">ZMH Mini Mart POS</div>
-    <div class="sub">POS • Mini Mart Management</div>
+    <div class="sub">POS • Offline Grocery Store</div>
   </div>
-  <span id="onlineStatus" class="status">Online</span>
+  <span id="onlineStatus" class="status">Offline Ready</span>
 </header>
 
 <nav class="tabs">
@@ -33,272 +33,334 @@
 
 <main>
 
-<!-- SALES PAGE -->
-<section id="sales" class="page active">
+  <!-- SALES PAGE -->
+  <section id="sales" class="page active">
 
-  <div class="summary-grid">
-    <div class="summary">
-      <small>ယနေ့အရောင်း</small>
-      <strong id="todaySales">0 Ks</strong>
+    <div class="summary-grid">
+      <div class="summary">
+        <small>ယနေ့အရောင်း</small>
+        <strong id="todaySales">0 Ks</strong>
+      </div>
+      <div class="summary">
+        <small>ယနေ့အမြတ်</small>
+        <strong id="todayProfit">0 Ks</strong>
+      </div>
     </div>
-    <div class="summary">
-      <small>ယနေ့အမြတ်</small>
-      <strong id="todayProfit">0 Ks</strong>
-    </div>
-  </div>
-
-  <div class="section-head">
-    <h2>ပစ္စည်းများ</h2>
-    <input id="productSearch" placeholder="ပစ္စည်းရှာရန်">
-  </div>
-
-  <div class="scan-row">
-    <input id="barcodeSearch" placeholder="Barcode နံပါတ် ရိုက်ထည့်ရန်">
-    <button id="scanBtn" class="secondary">📷 Scan</button>
-  </div>
-
-  <div id="scannerBox" class="scanner-box" hidden>
-    <video id="scannerVideo" playsinline></video>
-    <button id="stopScanBtn" class="secondary full">Scan ပိတ်မယ်</button>
-    <p id="scanMessage" class="muted"></p>
-  </div>
-
-  <div id="productGrid" class="product-grid"></div>
-
-  <!-- CART -->
-  <div class="cart-box">
 
     <div class="section-head">
-      <h2>🛒 အရောင်းခြင်း</h2>
-      <button id="clearCart" class="text-btn">ရှင်းမယ်</button>
+      <h2>ပစ္စည်းများ</h2>
+      <input id="productSearch" placeholder="ပစ္စည်းရှာရန်">
     </div>
 
-    <div id="cartItems" class="cart-items">
-      <p class="muted">ပစ္စည်းမရွေးရသေးပါ။</p>
+    <div class="scan-row">
+      <input id="barcodeSearch" placeholder="Barcode နံပါတ် ရိုက်ထည့် / Scan လုပ်ရန်">
+      <button id="scanBtn" class="secondary">📷 Scan</button>
     </div>
 
-    <div class="total-row">
-      <span>စုစုပေါင်း</span>
-      <strong id="cartTotal">0 Ks</strong>
+    <div id="scannerBox" class="scanner-box" hidden>
+      <video id="scannerVideo" playsinline></video>
+      <button id="stopScanBtn" class="secondary full">Scan ပိတ်မယ်</button>
+      <p id="scanMessage" class="muted"></p>
     </div>
 
-    <!-- PAYMENT -->
-    <div class="payment-panel">
+    <div id="productGrid" class="product-grid"></div>
 
-      <div class="payment-heading">
-        ငွေပေးချေမှုနည်းလမ်း
+    <!-- CART -->
+    <div class="cart-box">
+
+      <div class="section-head">
+        <h2>🛒 အရောင်းခြင်း</h2>
+        <button id="clearCart" class="text-btn">ရှင်းမယ်</button>
       </div>
 
-      <div class="payment-grid" id="paymentChoices">
-
-        <button type="button" class="payment-choice selected" data-method="Cash">
-          <span class="pay-icon cash-icon">💵</span>
-          <span>Cash</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="KPay">
-          <span class="pay-brand kbz-brand">KBZ</span>
-          <span>KBZ Pay</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="Wave Pay">
-          <span class="pay-brand wave-brand">WAVE</span>
-          <span>Wave Pay</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="AYA Pay">
-          <span class="pay-brand aya-brand">AYA</span>
-          <span>AYA Pay</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="CB Pay">
-          <span class="pay-brand cb-brand">CB</span>
-          <span>CB Pay</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="OK Dollar">
-          <span class="pay-brand ok-brand">OK</span>
-          <span>OK Dollar</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="A+ Wallet">
-          <span class="pay-brand aplus-brand">A+</span>
-          <span>A+ Wallet</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="UAB Pay">
-          <span class="pay-brand uab-brand">UAB</span>
-          <span>UAB Pay</span>
-        </button>
-
-        <button type="button" class="payment-choice" data-method="Credit">
-          <span class="pay-icon credit-icon">📒</span>
-          <span>အကြွေး</span>
-        </button>
-
+      <div id="cartItems" class="cart-items">
+        <p class="muted">ပစ္စည်းမရွေးရသေးပါ။</p>
       </div>
 
-      <select id="paymentMethod" hidden>
-        <option value="Cash">Cash</option>
-        <option value="KPay">KPay</option>
-        <option value="Wave Pay">Wave Pay</option>
-        <option value="AYA Pay">AYA Pay</option>
-        <option value="CB Pay">CB Pay</option>
-        <option value="OK Dollar">OK Dollar</option>
-        <option value="A+ Wallet">A+ Wallet</option>
-        <option value="UAB Pay">UAB Pay</option>
-        <option value="Credit">Credit</option>
-      </select>
+      <div class="total-row">
+        <span>စုစုပေါင်း</span>
+        <strong id="cartTotal">0 Ks</strong>
+      </div>
 
-      <div class="checkout-fields">
+      <!-- PAYMENT -->
+      <div class="payment-panel">
 
-        <label>
-          ဖောက်သည်အမည်
-          <input id="customerName" placeholder="ဖောက်သည်အမည်">
-        </label>
+        <div class="payment-heading">
+          ငွေပေးချေမှုနည်းလမ်း
+        </div>
 
-        <label>
-          ဖုန်းနံပါတ်
-          <input id="customerPhone" inputmode="tel" placeholder="ဖုန်းနံပါတ်">
-        </label>
+        <div class="payment-grid" id="paymentChoices">
 
-        <label class="paid-field">
-          ပေးပြီးငွေ (Ks)
-          <input id="paidAmount" type="number" min="0" placeholder="အပြည့်ပေးပါက အလိုအလျောက်">
-        </label>
+          <!-- CASH -->
+          <button type="button"
+            class="payment-choice selected"
+            data-method="Cash">
+            <span class="pay-icon cash-icon">💵</span>
+            <span>Cash</span>
+          </button>
 
+          <!-- AYA PAY -->
+          <button type="button"
+            class="payment-choice"
+            data-method="AYA Pay">
+            <img class="pay-logo"
+              src="./aya-pay.png"
+              alt="AYA Pay">
+            <span>AYA Pay</span>
+          </button>
+
+          <!-- KBZ PAY -->
+          <button type="button"
+            class="payment-choice"
+            data-method="KPay">
+            <img class="pay-logo"
+              src="./kbz-pay.png"
+              alt="KBZ Pay">
+            <span>KBZ Pay</span>
+          </button>
+
+          <!-- WAVE MONEY -->
+          <button type="button"
+            class="payment-choice"
+            data-method="Wave Pay">
+            <img class="pay-logo"
+              src="./wave-money.png"
+              alt="Wave Money">
+            <span>Wave Pay</span>
+          </button>
+
+          <!-- CB PAY -->
+          <button type="button"
+            class="payment-choice"
+            data-method="CB Pay">
+            <img class="pay-logo"
+              src="./cb-pay.png"
+              alt="CB Pay">
+            <span>CB Pay</span>
+          </button>
+
+          <!-- OK DOLLAR -->
+          <button type="button"
+            class="payment-choice"
+            data-method="OK Dollar">
+            <img class="pay-logo"
+              src="./ok-dollar.png"
+              alt="OK Dollar">
+            <span>OK Dollar</span>
+          </button>
+
+          <!-- A PLUS WALLET -->
+          <button type="button"
+            class="payment-choice"
+            data-method="A+ Wallet">
+            <img class="pay-logo"
+              src="./a-plus-wallet.png"
+              alt="A+ Wallet">
+            <span>A+ Wallet</span>
+          </button>
+
+          <!-- UAB PAY -->
+          <button type="button"
+            class="payment-choice"
+            data-method="UAB Pay">
+            <img class="pay-logo"
+              src="./uab-pay.png"
+              alt="UAB Pay">
+            <span>UAB Pay</span>
+          </button>
+
+          <!-- CREDIT -->
+          <button type="button"
+            class="payment-choice"
+            data-method="Credit">
+            <span class="pay-icon credit-icon">📒</span>
+            <span>Credit</span>
+          </button>
+
+        </div>
+
+        <!-- PAYMENT VALUE -->
+        <select id="paymentMethod" aria-label="Payment Method" hidden>
+          <option value="Cash">Cash</option>
+          <option value="AYA Pay">AYA Pay</option>
+          <option value="KPay">KPay</option>
+          <option value="Wave Pay">Wave Pay</option>
+          <option value="CB Pay">CB Pay</option>
+          <option value="OK Dollar">OK Dollar</option>
+          <option value="A+ Wallet">A+ Wallet</option>
+          <option value="UAB Pay">UAB Pay</option>
+          <option value="Credit">Credit</option>
+        </select>
+
+        <div class="checkout-fields">
+
+          <label>
+            ဖောက်သည်အမည်
+            <input id="customerName" placeholder="ဖောက်သည်အမည်">
+          </label>
+
+          <label>
+            ဖုန်းနံပါတ်
+            <input id="customerPhone"
+              inputmode="tel"
+              placeholder="ဖုန်းနံပါတ်">
+          </label>
+
+          <label class="paid-field">
+            ပေးပြီးငွေ (Ks)
+            <input id="paidAmount"
+              type="number"
+              min="0"
+              placeholder="အပြည့်ပေးပါက အလိုအလျောက်">
+          </label>
+
+        </div>
+      </div>
+
+      <button id="checkoutBtn" class="primary full">
+        ငွေရှင်းမယ်
+      </button>
+
+    </div>
+  </section>
+
+
+  <!-- PRODUCTS PAGE -->
+  <section id="products" class="page">
+
+    <div class="section-head">
+      <h2>ကုန်ပစ္စည်းစာရင်း</h2>
+      <button id="addProductBtn" class="primary">
+        + အသစ်ထည့်
+      </button>
+    </div>
+
+    <div id="inventoryList" class="inventory-list"></div>
+
+  </section>
+
+
+  <!-- CASHBOOK PAGE -->
+  <section id="cashbook" class="page">
+
+    <h2>ဆိုင်ဝင်ငွေ / ထွက်ငွေစာရင်း</h2>
+
+    <div class="summary-grid">
+
+      <div class="summary">
+        <small>ယနေ့ဝင်ငွေ</small>
+        <strong id="cashIncome">0 Ks</strong>
+      </div>
+
+      <div class="summary">
+        <small>ယနေ့ထွက်ငွေ</small>
+        <strong id="cashExpense">0 Ks</strong>
+      </div>
+
+      <div class="summary">
+        <small>လက်ကျန်</small>
+        <strong id="cashBalance">0 Ks</strong>
       </div>
 
     </div>
 
-    <button id="checkoutBtn" class="primary full">
-      ငွေရှင်းမယ်
-    </button>
+    <div class="cash-actions">
+      <button id="addIncomeBtn" class="primary">
+        + ဝင်ငွေထည့်
+      </button>
 
-  </div>
-</section>
-
-<!-- PRODUCTS PAGE -->
-<section id="products" class="page">
-
-  <div class="section-head">
-    <h2>ကုန်ပစ္စည်းစာရင်း</h2>
-    <button id="addProductBtn" class="primary">+ အသစ်ထည့်</button>
-  </div>
-
-  <div id="inventoryList" class="inventory-list"></div>
-
-</section>
-
-<!-- CASHBOOK PAGE -->
-<section id="cashbook" class="page">
-
-  <h2>ဆိုင်ဝင်ငွေ / ထွက်ငွေစာရင်း</h2>
-
-  <div class="summary-grid">
-
-    <div class="summary">
-      <small>ယနေ့ဝင်ငွေ</small>
-      <strong id="cashIncome">0 Ks</strong>
+      <button id="addExpenseBtn" class="secondary">
+        + ထွက်ငွေထည့်
+      </button>
     </div>
 
-    <div class="summary">
-      <small>ယနေ့ထွက်ငွေ</small>
-      <strong id="cashExpense">0 Ks</strong>
+    <div class="section-head">
+      <h2>ယနေ့စာရင်း</h2>
     </div>
 
-    <div class="summary">
-      <small>လက်ကျန်</small>
-      <strong id="cashBalance">0 Ks</strong>
+    <div id="cashbookList"></div>
+
+  </section>
+
+
+  <!-- REPORTS PAGE -->
+  <section id="reports" class="page">
+
+    <h2>စာရင်းချုပ်</h2>
+
+    <div class="summary-grid">
+
+      <div class="summary">
+        <small>ယနေ့အရောင်း</small>
+        <strong id="reportSales">0 Ks</strong>
+      </div>
+
+      <div class="summary">
+        <small>ယနေ့အမြတ်</small>
+        <strong id="reportProfit">0 Ks</strong>
+      </div>
+
+      <div class="summary">
+        <small>ရောင်းချမှု</small>
+        <strong id="reportCount">0 ကြိမ်</strong>
+      </div>
+
+      <div class="summary">
+        <small>ကုန်ပစ္စည်း</small>
+        <strong id="productCount">0 မျိုး</strong>
+      </div>
+
     </div>
 
-  </div>
+    <div class="summary-grid debt-summary">
 
-  <div class="cash-actions">
-    <button id="addIncomeBtn" class="primary">+ ဝင်ငွေထည့်</button>
-    <button id="addExpenseBtn" class="secondary">+ ထွက်ငွေထည့်</button>
-  </div>
+      <div class="summary">
+        <small>အကြွေးကျန်စုစုပေါင်း</small>
+        <strong id="debtTotal">0 Ks</strong>
+      </div>
 
-  <div class="section-head">
-    <h2>ယနေ့စာရင်း</h2>
-  </div>
+      <div class="summary">
+        <small>အကြွေးယူသူ</small>
+        <strong id="debtCustomers">0 ဦး</strong>
+      </div>
 
-  <div id="cashbookList"></div>
-
-</section>
-
-<!-- REPORTS PAGE -->
-<section id="reports" class="page">
-
-  <h2>စာရင်းချုပ်</h2>
-
-  <div class="summary-grid">
-
-    <div class="summary">
-      <small>ယနေ့အရောင်း</small>
-      <strong id="reportSales">0 Ks</strong>
     </div>
 
-    <div class="summary">
-      <small>ယနေ့အမြတ်</small>
-      <strong id="reportProfit">0 Ks</strong>
+    <div class="section-head">
+      <h2>အကြွေးကျန်စာရင်း</h2>
     </div>
 
-    <div class="summary">
-      <small>ရောင်းချမှု</small>
-      <strong id="reportCount">0 ကြိမ်</strong>
+    <div id="debtList"></div>
+
+    <div class="section-head">
+      <h2>ယနေ့ဘောင်ချာများ</h2>
+      <button id="backupBtn" class="secondary">
+        Backup ထုတ်မယ်
+      </button>
     </div>
 
-    <div class="summary">
-      <small>ကုန်ပစ္စည်း</small>
-      <strong id="productCount">0 မျိုး</strong>
-    </div>
+    <div id="salesHistory"></div>
 
-  </div>
+    <label class="restore-label">
+      Backup ပြန်သွင်းရန်
+      <input id="restoreInput"
+        type="file"
+        accept="application/json">
+    </label>
 
-  <div class="summary-grid debt-summary">
+    <p class="hint">
+      မှတ်ချက် - Data များကို ဒီဖုန်း၏ Browser ထဲတွင်သာ သိမ်းထားသည်။
+      Browser data မဖျက်မိစေရန် Backup ပုံမှန်ထုတ်ထားပါ။
+    </p>
 
-    <div class="summary">
-      <small>အကြွေးကျန်စုစုပေါင်း</small>
-      <strong id="debtTotal">0 Ks</strong>
-    </div>
-
-    <div class="summary">
-      <small>အကြွေးယူသူ</small>
-      <strong id="debtCustomers">0 ဦး</strong>
-    </div>
-
-  </div>
-
-  <div class="section-head">
-    <h2>အကြွေးကျန်စာရင်း</h2>
-  </div>
-
-  <div id="debtList"></div>
-
-  <div class="section-head">
-    <h2>ယနေ့ဘောင်ချာများ</h2>
-    <button id="backupBtn" class="secondary">Backup ထုတ်မယ်</button>
-  </div>
-
-  <div id="salesHistory"></div>
-
-  <label class="restore-label">
-    Backup ပြန်သွင်းရန်
-    <input id="restoreInput" type="file" accept="application/json">
-  </label>
-
-  <p class="hint">
-    မှတ်ချက် - Data များကို ဒီဖုန်း၏ Browser ထဲတွင်သာ သိမ်းထားသည်။
-    Browser data မဖျက်မိစေရန် Backup ပုံမှန်ထုတ်ထားပါ။
-  </p>
-
-</section>
+  </section>
 
 </main>
 
+
 <!-- PRODUCT DIALOG -->
 <dialog id="productDialog">
+
   <form id="productForm" method="dialog">
 
     <h2 id="dialogTitle">ပစ္စည်းအသစ်ထည့်ရန်</h2>
@@ -312,7 +374,9 @@
 
     <label>
       Barcode နံပါတ် (မထည့်လည်းရသည်)
-      <input id="pBarcode" inputmode="numeric" placeholder="Barcode နံပါတ်">
+      <input id="pBarcode"
+        inputmode="numeric"
+        placeholder="Barcode နံပါတ်">
     </label>
 
     <div class="two">
@@ -335,15 +399,22 @@
     </label>
 
     <div class="dialog-actions">
-      <button type="button" class="secondary" id="cancelProduct">မလုပ်တော့</button>
-      <button class="primary" type="submit">သိမ်းမယ်</button>
+      <button type="button" class="secondary" id="cancelProduct">
+        မလုပ်တော့
+      </button>
+
+      <button class="primary" type="submit">
+        သိမ်းမယ်
+      </button>
     </div>
 
   </form>
 </dialog>
 
+
 <!-- REPAY DIALOG -->
 <dialog id="repayDialog">
+
   <form id="repayForm" method="dialog">
 
     <h2>အကြွေးပြန်ဆပ်ငွေ လက်ခံရန်</h2>
@@ -358,15 +429,24 @@
     </label>
 
     <div class="dialog-actions">
-      <button type="button" class="secondary" id="cancelRepay">မလုပ်တော့</button>
-      <button class="primary" type="submit">သိမ်းမယ်</button>
+
+      <button type="button" class="secondary" id="cancelRepay">
+        မလုပ်တော့
+      </button>
+
+      <button class="primary" type="submit">
+        သိမ်းမယ်
+      </button>
+
     </div>
 
   </form>
 </dialog>
 
-<!-- CASH DIALOG -->
+
+<!-- CASHBOOK DIALOG -->
 <dialog id="cashDialog">
+
   <form id="cashForm" method="dialog">
 
     <h2 id="cashDialogTitle">စာရင်းထည့်ရန်</h2>
@@ -384,12 +464,20 @@
     </label>
 
     <div class="dialog-actions">
-      <button type="button" class="secondary" id="cancelCash">မလုပ်တော့</button>
-      <button class="primary" type="submit">သိမ်းမယ်</button>
+
+      <button type="button" class="secondary" id="cancelCash">
+        မလုပ်တော့
+      </button>
+
+      <button class="primary" type="submit">
+        သိမ်းမယ်
+      </button>
+
     </div>
 
   </form>
 </dialog>
+
 
 <div id="toast" class="toast"></div>
 
